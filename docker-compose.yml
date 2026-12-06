@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: test-postgres
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: apppass
+      POSTGRES_DB: appdb
+    ports:
+      - "5436:5432"
+    volumes:
+      - test5_pgdata:/var/lib/postgresql/data
+
+volumes:
+  test5_pgdata:
